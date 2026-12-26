@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ◌-◌, ◌≤◌
+from Rattle.selfdot.crate.given use matched_dot-given, row_norm-given
+from Rattle.selfdot.specs use dot
+from RattleIeee.Float use canonicalize
+from std.Path use ◌≡◌
+
+abbrev pub matched_dot {𝓁} : matched_dot-given {𝓁, _}
+matched_dot = record {
+  loop-i = λ now. (now.i ≤ now.n) × (canonicalize now.sum ≡ dot now.x.now now.y.now now.i);
+  loop-i-measure = λ now. now.n - now.i;
+}
+
+abbrev pub row_norm {𝓁} : row_norm-given {𝓁, _}
+row_norm = record {
+  loop-i = λ now. (now.i ≤ now.n) × (canonicalize now.sum ≡ dot now.x.now now.x.now now.i);
+  loop-i-measure = λ now. now.n - now.i;
+}

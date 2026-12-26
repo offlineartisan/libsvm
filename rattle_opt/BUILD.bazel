@@ -1,0 +1,16 @@
+load("@rattle//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+rattle_library(
+    name = "selfdot",
+    deps = [
+        "@rattle//library/std",
+        "@rattle_dsp_proofs//dsp_core",
+    ],
+    visibility = ["//:__subpackages__"],
+)
+
+rattle_test(
+    name = "selfdot_test",
+    size = "small",
+    crate = ":selfdot",
+)
