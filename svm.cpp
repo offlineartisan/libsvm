@@ -283,7 +283,12 @@ Kernel::Kernel(int l, svm_node * const * x_, const svm_parameter& param)
 	{
 		x_square = new double[l];
 		for(int i=0;i<l;i++)
-			x_square[i] = dot(x[i],x[i]);
+		{
+			double sum = 0;
+			for(const svm_node *p = x[i]; p->index != -1; ++p)
+				sum += p->value * p->value;
+			x_square[i] = sum;
+		}
 	}
 	else
 		x_square = 0;
